@@ -1,0 +1,340 @@
+{
+ "last_node_id": 6,
+ "last_link_id": 5,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LoadImage",
+   "pos": [
+    40,
+    360
+   ],
+   "size": [
+    320,
+    360
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      2
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null,
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png",
+    "image"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "SparkStreamerModel",
+   "pos": [
+    40,
+    40
+   ],
+   "size": [
+    420,
+    300
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "model",
+     "type": "SPARKSTREAMER_MODEL",
+     "links": [
+      1
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SparkStreamerModel"
+   },
+   "widgets_values": [
+    "/path/to/SparkDiffusion",
+    "/path/to/MiniMax-H3-converted",
+    "/path/to/SparkStreamer-H3-33B-158F-4Step-FP8",
+    "/path/to/sparkstreamer-env/bin/python",
+    "0,1,2,3,4,5,6,7",
+    "native",
+    "live",
+    "",
+    "",
+    "auto",
+    "off"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "SparkStreamerCameraPreset",
+   "pos": [
+    500,
+    40
+   ],
+   "size": [
+    340,
+    200
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "camera",
+     "type": "SPARKSTREAMER_CAMERA",
+     "links": [
+      3
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "summary",
+     "type": "STRING",
+     "links": null,
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SparkStreamerCameraPreset"
+   },
+   "widgets_values": [
+    "push_in",
+    5.0,
+    1.5,
+    6.0,
+    4.0,
+    "ease_in_out"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "SparkStreamerCameraPreset",
+   "pos": [
+    500,
+    280
+   ],
+   "size": [
+    340,
+    200
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "camera",
+     "type": "SPARKSTREAMER_CAMERA",
+     "links": [
+      4
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "summary",
+     "type": "STRING",
+     "links": null,
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SparkStreamerCameraPreset"
+   },
+   "widgets_values": [
+    "pan_left",
+    5.0,
+    1.5,
+    4.0,
+    4.0,
+    "ease_in_out"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "SparkStreamerCameraCombine",
+   "pos": [
+    880,
+    160
+   ],
+   "size": [
+    260,
+    80
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "camera_a",
+     "type": "SPARKSTREAMER_CAMERA",
+     "link": 3
+    },
+    {
+     "name": "camera_b",
+     "type": "SPARKSTREAMER_CAMERA",
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "name": "camera",
+     "type": "SPARKSTREAMER_CAMERA",
+     "links": [
+      5
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "summary",
+     "type": "STRING",
+     "links": null,
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SparkStreamerCameraCombine"
+   },
+   "widgets_values": [],
+   "title": "Push in + pan left"
+  },
+  {
+   "id": 6,
+   "type": "SparkStreamerGenerate",
+   "pos": [
+    1180,
+    40
+   ],
+   "size": [
+    420,
+    320
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "SPARKSTREAMER_MODEL",
+     "link": 1
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 2
+    },
+    {
+     "name": "camera",
+     "type": "SPARKSTREAMER_CAMERA",
+     "link": 5
+    }
+   ],
+   "outputs": [
+    {
+     "name": "frames",
+     "type": "IMAGE",
+     "links": null,
+     "slot_index": 0
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "links": null,
+     "slot_index": 1
+    },
+    {
+     "name": "video_path",
+     "type": "STRING",
+     "links": null,
+     "slot_index": 2
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "links": null,
+     "slot_index": 3
+    },
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": null,
+     "slot_index": 4
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SparkStreamerGenerate"
+   },
+   "widgets_values": [
+    "A narrow paved road winds through a lush alpine valley, bordered by green meadows and scattered pine trees, with snow-capped peaks rising under a clear blue sky.",
+    42,
+    "fixed",
+    true
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   2,
+   0,
+   6,
+   0,
+   "SPARKSTREAMER_MODEL"
+  ],
+  [
+   2,
+   1,
+   0,
+   6,
+   1,
+   "IMAGE"
+  ],
+  [
+   3,
+   3,
+   0,
+   5,
+   0,
+   "SPARKSTREAMER_CAMERA"
+  ],
+  [
+   4,
+   4,
+   0,
+   5,
+   1,
+   "SPARKSTREAMER_CAMERA"
+  ],
+  [
+   5,
+   5,
+   0,
+   6,
+   2,
+   "SPARKSTREAMER_CAMERA"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}
