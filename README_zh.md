@@ -39,7 +39,7 @@ A100/H100/H200，vLLM-Omni 后端用 4 张 H100/H200。ComfyUI 要装在同一�
    "Environment and base weights" 一节）。
 3. **发布权重**：`hf download alibabagroup/SparkStreamer-H3-33B-158F-4Step-FP8 --local-dir <目录>`。
    Hugging Face 上所有文件都放在根目录，节点认这种放法，也认以前文档里写的 `support/` 加子目录的放法。
-4. **本插件**：
+4. **本插件**：在 ComfyUI-Manager 里搜 `SparkStreamer` 安装（[节点商店页面](https://registry.comfy.org/nodes/sparkstreamer)），或者克隆仓库：
 
    ```bash
    cd ComfyUI/custom_nodes
@@ -68,12 +68,11 @@ A100/H100/H200，vLLM-Omni 后端用 4 张 H100/H200。ComfyUI 要装在同一�
 
 ### 80 GB 的显卡
 
-在 80 GB 的显卡上，照仓库现在的原生推理命令跑，一开始生成就会显存不够，报
-`NCCL Error 1: unhandled cuda error`。原因是每张卡先把整个底座（约 66 GB）加载进来，再切分到各张卡上；
-切完以后，PyTorch 把空出来的显存留在自己的缓存里，没有还给显卡。修复已经提给仓库
-（[SparkDiffusion #37](https://github.com/AlibabaResearch/SparkDiffusion/pull/37)），合进去之前，节点通过
-`sparkstreamer_native.py` 启动原生推理：照原样运行 `python -m sparkstreamer`，只在切分之后多调一次
-`torch.cuda.empty_cache()`。
+SparkDiffusion 在 [#37](https://github.com/AlibabaResearch/SparkDiffusion/pull/37)（2026-12-05 合入）之前的版本，在 80 GB 的显卡上一开始生成就会
+显存不够，报 `NCCL Error 1: unhandled cuda error`。原因是每张卡先把整个底座（约 66 GB）加载进来，
+再切分到各张卡上；切完以后，PyTorch 把空出来的显存留在自己的缓存里，没有还给显卡。#37 修好了这个
+问题。为了让旧版本也能跑，节点通过 `sparkstreamer_native.py` 启动原生推理：照原样运行
+`python -m sparkstreamer`，只在切分之后多调一次 `torch.cuda.empty_cache()`，在新版本上这一步没有影响。
 
 vLLM 后端的 `vllm_quant: on` 要显卡支持 FP8（SM89 及以上）。A100 上请保持 `auto`。
 

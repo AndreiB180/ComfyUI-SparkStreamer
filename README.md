@@ -45,7 +45,8 @@ with several large GPUs, for example 8x 80 GB A100/H100/H200 for the native back
 3. **Released weights**: `hf download alibabagroup/SparkStreamer-H3-33B-158F-4Step-FP8 --local-dir <folder>`.
    The nodes accept the flat layout used on Hugging Face as well as the older nested layout
    (`support/` plus a checkpoint folder).
-4. **These nodes**:
+4. **These nodes**: in ComfyUI-Manager, search for `SparkStreamer`
+   ([Comfy Registry page](https://registry.comfy.org/nodes/sparkstreamer)), or clone the repository:
 
    ```bash
    cd ComfyUI/custom_nodes
@@ -79,13 +80,13 @@ processes it started.
 
 ### 80 GB GPUs
 
-On 80 GB GPUs the repository's native command currently runs out of GPU memory when generation
-starts, with `NCCL Error 1: unhandled cuda error`. Each GPU first loads the whole base model
-(about 66 GB), and after the model is split across the GPUs PyTorch keeps the freed memory in its
-cache instead of giving it back. Until the fix
-([SparkDiffusion #37](https://github.com/AlibabaResearch/SparkDiffusion/pull/37)) is merged, the
-nodes start native inference through `sparkstreamer_native.py`. It runs `python -m sparkstreamer`
-unchanged and only adds one `torch.cuda.empty_cache()` after the split.
+SparkDiffusion checkouts from before [#37](https://github.com/AlibabaResearch/SparkDiffusion/pull/37) (merged on 2026-12-05) run out of GPU memory
+on 80 GB GPUs when generation starts, with `NCCL Error 1: unhandled cuda error`. Each GPU first
+loads the whole base model (about 66 GB), and after the model is split across the GPUs PyTorch
+kept the freed memory in its cache instead of giving it back; #37 gives it back. So that older
+checkouts work too, the nodes start native inference through `sparkstreamer_native.py`. It runs
+`python -m sparkstreamer` unchanged and adds the same `torch.cuda.empty_cache()` after the split,
+which changes nothing on newer checkouts.
 
 For the vLLM backend, `vllm_quant: on` needs GPUs with FP8 support (SM89 or newer). On A100 keep
 it at `auto`.

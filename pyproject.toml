@@ -1,0 +1,28 @@
+[project]
+# Comfy Registry node ID (cannot be changed once published): https://registry.comfy.org/nodes/sparkstreamer
+name = "sparkstreamer"
+version = "0.1.0"
+description = "ComfyUI nodes for SparkStreamer, the streaming audio-video version of MiniMax-H3 33B: a first frame, a text prompt and a camera path in, a 1344x768 24 fps video with stereo sound out. The nodes run the SparkDiffusion repository's own inference (native or vLLM-Omni) with the released weights on a multi-GPU machine."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+# Empty on purpose: the nodes only use numpy, Pillow and av, which come with ComfyUI. SparkStreamer
+# itself runs in its own Python environment, set up from the SparkDiffusion repository.
+dependencies = []
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: POSIX :: Linux",
+    "Environment :: GPU :: NVIDIA CUDA",
+]
+
+[project.urls]
+Repository = "https://github.com/AndreiB180/ComfyUI-SparkStreamer"
+Documentation = "https://github.com/AndreiB180/ComfyUI-SparkStreamer#readme"
+Issues = "https://github.com/AndreiB180/ComfyUI-SparkStreamer/issues"
+Upstream = "https://github.com/AlibabaResearch/SparkDiffusion"
+
+[tool.comfy]
+PublisherId = "andreib180"
+DisplayName = "SparkStreamer"
+includes = []
